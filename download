@@ -1,0 +1,38 @@
+
+import React from 'react';
+import { motion } from 'framer-motion';
+import { CORE_BELIEFS } from '../constants';
+
+const Beliefs: React.FC = () => {
+  return (
+    <section className="py-32 px-4 bg-[#050505]">
+      <div className="max-w-6xl mx-auto">
+        <div className="mb-20">
+          <p className="text-xs font-mono text-zinc-500 uppercase tracking-[0.3em] mb-4">Underpinning Philosophy</p>
+          <h2 className="text-4xl md:text-6xl font-heading font-black tracking-tighter">Core <span className="text-zinc-600">Principles.</span></h2>
+        </div>
+        
+        <div className="grid md:grid-cols-3 gap-8">
+          {CORE_BELIEFS.map((belief, idx) => (
+            <motion.div
+              key={idx}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ delay: idx * 0.1 }}
+              viewport={{ once: true }}
+              className="p-10 rounded-[2rem] border border-white/5 bg-white/[0.01] hover:bg-white/[0.03] transition-all group"
+            >
+              <div className="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center mb-8 group-hover:scale-110 transition-transform">
+                {belief.icon}
+              </div>
+              <h4 className="text-2xl font-bold mb-4 tracking-tight text-white">{belief.title}</h4>
+              <p className="text-zinc-500 leading-relaxed">{belief.desc}</p>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default Beliefs;
